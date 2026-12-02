@@ -1,15 +1,15 @@
 /**
- * dsh-doing v1.4 —— 思考中循环「滴」声，出结果即停；等待用户确认时循环「滴滴」两声。
+ * dsh-doing-alert v1.4 —— 思考中循环「滴」声，出结果即停；等待用户确认时循环「滴滴」两声。
  *
  * 浏览器端：
  *   - conversation 状态 running === true 时按配置间隔循环提示音
  *   - 会话出现待处理交互（approval / question，即 pendingInteraction）时
  *     循环播放「滴滴」两声（120ms 响 + 140ms 间隔），请求处理完即停，
  *     期间 doing 提示音让位，避免两套声音叠加
- *   - 设置 → dsh-doing 区块：音量（两种提示音共用）、doing 间隔、等待确认时的重播间隔
+ *   - 设置 → dsh-doing-alert 区块：音量（两种提示音共用）、doing 间隔、等待确认时的重播间隔
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-doing',
+  id: 'dsh-doing-alert',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -29,7 +29,7 @@ window.__ModuleLoader__.load({
 
     async function refreshConfig() {
       try {
-        const res = await fetch('/dsh-doing/config', { cache: 'no-store' });
+        const res = await fetch('/dsh-doing-alert/config', { cache: 'no-store' });
         if (!res.ok) return;
         const next = await res.json();
         if (next && typeof next === 'object') {
@@ -234,7 +234,7 @@ window.__ModuleLoader__.load({
 
       React.useEffect(() => {
         let alive = true;
-        fetch('/dsh-doing/config', { cache: 'no-store' })
+        fetch('/dsh-doing-alert/config', { cache: 'no-store' })
           .then((r) => (r.ok ? r.json() : undefined))
           .then((j) => {
             if (!alive || j === undefined) return;
@@ -252,7 +252,7 @@ window.__ModuleLoader__.load({
           volume: Math.round(Number(volumeBox[0])) / 100,
           alertIntervalSec: alertBox[0],
         });
-        fetch('/dsh-doing/config', {
+        fetch('/dsh-doing-alert/config', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body,
@@ -317,21 +317,21 @@ window.__ModuleLoader__.load({
         if (ctx.slots === undefined) return;
         ctx.slots.inject('shell.overlay', () => ctx.slots.register({
           name: 'shell.overlay',
-          id: 'dsh-doing',
+          id: 'dsh-doing-alert',
           order: 999,
           inject: () => ({}),
         }, Doing));
 
         ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
           name: 'settings.section.icon',
-          id: 'dsh-doing',
+          id: 'dsh-doing-alert',
         }, DoingIcon));
 
         ctx.slots.inject('settings.section', () => ctx.slots.register({
           name: 'settings.section',
-          id: 'dsh-doing',
+          id: 'dsh-doing-alert',
           order: 60,
-          label: () => 'dsh-doing',
+          label: () => 'dsh-doing-alert',
           inject: () => ({}),
         }, Settings));
       },

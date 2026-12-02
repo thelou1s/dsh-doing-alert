@@ -1,6 +1,6 @@
 # 发布到 DSH 市场的两种方式
 
-本目录的内容用于把 dsh-doing 发布出去。
+本目录的内容用于把 dsh-doing-alert 发布出去。
 
 ## 方式 A：社区市场（awesome-dsh-plugin → dsh-market / Discover）
 
@@ -9,16 +9,16 @@
 3. 仓库创建满 1 天才可提交。
 4. 到 https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 提 PR，新增一个文件：
 
-   `data/plugins/thelou1s__dsh-doing.yml`
+   `data/plugins/thelou1s__dsh-doing-alert.yml`
 
    ```yaml
-   url: https://github.com/thelou1s/dsh-doing
-   name: thelou1s/dsh-doing
+   url: https://github.com/thelou1s/dsh-doing-alert
+   name: thelou1s/dsh-doing-alert
    category: notify
    description:
      en: Plays a looping beep while the agent works and a two-beep alert while it waits for you to confirm.
      zh: Agent 干活时循环播放提示音，等待你确认时循环播放两声提醒。
-   icon: https://raw.githubusercontent.com/thelou1s/dsh-doing/main/assets/icon-180.png
+   icon: https://raw.githubusercontent.com/thelou1s/dsh-doing-alert/main/assets/icon-180.png
    ```
 
 5. 合并后约一天内进入 dsh-market 与 format-1 索引。

@@ -1,8 +1,8 @@
 /**
- * dsh-doing —— Host 侧：配置 schema + 读写路由。
+ * dsh-doing-alert —— Host 侧：配置 schema + 读写路由。
  *
- * GET  /dsh-doing/config   → { intervalSec, volume }
- * POST /dsh-doing/config   → 通过 configEditor 把自己的这行配置持久化
+ * GET  /dsh-doing-alert/config   → { intervalSec, volume }
+ * POST /dsh-doing-alert/config   → 通过 configEditor 把自己的这行配置持久化
  *
  * 浏览器端（client.js）在 设置 里渲染表单，并每次响铃前读取该配置。
  */
@@ -14,10 +14,10 @@ import { homedir } from 'node:os';
 /** 自己的状态文件（DSH 配置的持久化走不通时用它兜底）。 */
 function statePath() {
   const home = process.env.DSH_HOME ?? join(homedir(), '.dsh');
-  return join(home, 'dsh-doing.config.json');
+  return join(home, 'dsh-doing-alert.config.json');
 }
 
-export const name = 'dsh-doing';
+export const name = 'dsh-doing-alert';
 
 export const Config = z.object({
   intervalSec: z.number().min(0.5).max(5.0).default(1.2)
@@ -90,7 +90,7 @@ export function apply(ctx, config) {
       await rename(tmp, file);
       persisted = true;
     } catch (error) {
-      ctx.logger?.warn?.('[dsh-doing] 保存配置失败: ' + String(error));
+      ctx.logger?.warn?.('[dsh-doing-alert] 保存配置失败: ' + String(error));
     }
     return { saved: persisted, intervalSec, volume, alertIntervalSec };
   }
@@ -98,7 +98,7 @@ export function apply(ctx, config) {
   ctx.inject(['webServer'], (webCtx) => {
     webCtx.effect(() => webCtx.webServer.register({
       kind: 'exact',
-      path: '/dsh-doing/config',
+      path: '/dsh-doing-alert/config',
       handler: async (req, res) => {
         const send = (code, data) => {
           res.statusCode = code;
@@ -130,6 +130,6 @@ export function apply(ctx, config) {
           send(500, { error: String(error && error.message ? error.message : error) });
         }
       },
-    }), 'dsh-doing: config route');
+    }), 'dsh-doing-alert: config route');
   });
 }

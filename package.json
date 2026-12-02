@@ -1,5 +1,5 @@
 {
-  "name": "dsh-doing",
+  "name": "dsh-doing-alert",
   "version": "0.1.0",
   "description": "Plays a looping beep while the agent works and a two-beep alert while it waits for your confirmation.",
   "keywords": [
@@ -14,9 +14,9 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thelou1s/dsh-doing.git"
+    "url": "git+https://github.com/thelou1s/dsh-doing-alert.git"
   },
-  "homepage": "https://github.com/thelou1s/dsh-doing#readme",
+  "homepage": "https://github.com/thelou1s/dsh-doing-alert#readme",
   "engines": {
     "dsh": ">=0.2.0"
   },

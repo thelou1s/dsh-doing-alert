@@ -1,4 +1,4 @@
-# dsh-doing bundle patch —— 把插件挂进 DSH 配置树
+# dsh-doing-alert bundle patch —— 把插件挂进 DSH 配置树
 - insert:
-    - id: dsh-doing
-      name: dsh-doing
+    - id: dsh-doing-alert
+      name: dsh-doing-alert
