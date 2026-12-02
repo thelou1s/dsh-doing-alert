@@ -50,11 +50,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1764200000,
+          "publishTimestamp": 1796175339,
           "source": {
             "type": "git",
             "url": "https://github.com/thelou1s/dsh-doing-alert",
-            "commit": "02ee5e0d80e18dc09e4caa3225d81f51c76f17fe"
+            "commit": "8789896b4de3ce3fecaef1b28dca68967e63f68e"
           },
           "engines": {
             "dsh": ">=0.2.0"
