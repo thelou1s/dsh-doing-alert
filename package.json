@@ -1,6 +1,6 @@
 {
   "name": "dsh-doing-alert",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plays a looping beep while the agent works and a two-beep alert while it waits for your confirmation.",
   "keywords": [
     "dsh-plugin",
@@ -47,5 +47,8 @@
       ]
     }
   },
-  "icon": "icon.svg"
+  "icon": "icon.svg",
+  "scripts": {
+    "test": "node tests/origin-check.mjs"
+  }
 }

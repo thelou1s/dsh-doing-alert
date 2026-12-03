@@ -28,6 +28,35 @@ export const Config = z.object({
     .description('等待用户确认时的「滴滴」重播间隔（秒）：0.5 到 5.0，默认 1.5'),
 });
 
+/**
+ * 只允许「同源」请求：浏览器里任意网页都能 fetch 本机端口，
+ * 不带来源校验的话，一个恶意页面就能读改你的音量与间隔。
+ *
+ * 放行规则：
+ *   - 带 Origin：必须与 Host 完全相同（协议 + 主机 + 端口），否则 403
+ *   - 不带 Origin：看 Sec-Fetch-Site，必须是 same-origin / none（curl、同源导航）
+ *   - 老浏览器不送 Sec-Fetch-Site：默认放行（否则会误伤同源 GET）
+ */
+export function isSameOrigin(req) {
+  const host = req.headers.host;
+  if (!host) return false;
+  const origin = req.headers.origin;
+  if (origin === 'null') return false; // 沙箱 iframe / file:// 页面
+  if (typeof origin === 'string' && origin !== '') {
+    try {
+      const url = new URL(origin);
+      return url.host === host;
+    } catch {
+      return false;
+    }
+  }
+  const site = req.headers['sec-fetch-site'];
+  if (typeof site === 'string' && site !== '' && site !== 'same-origin' && site !== 'none') {
+    return false;
+  }
+  return true;
+}
+
 function readBody(req, limit = 8 * 1024) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -107,6 +136,12 @@ export function apply(ctx, config) {
           res.end(JSON.stringify(data));
         };
         try {
+          // 跨源请求一律拒绝：本路由只服务 DSH 自己的界面
+          if (!isSameOrigin(req)) {
+            res.setHeader('vary', 'Origin');
+            send(403, { error: 'cross-origin request rejected' });
+            return;
+          }
           if (req.method === 'GET' || req.method === 'HEAD') {
             send(200, {
               intervalSec: state.intervalSec,
